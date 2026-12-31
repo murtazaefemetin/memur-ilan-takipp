@@ -1,44 +1,68 @@
 [
   {
-    "ad": "ilan.gov.tr",
-    "durum": "ok",
-    "kod": 200,
-    "sonTarama": "2026-12-31T16:18:50.882032"
+    "ad": "Kariyer Kapisi (RSS)",
+    "durum": "hata",
+    "kod": "Couldn't find a tree builder with the features you requested: xml. Do you need to install a parser library?",
+    "sonTarama": "2026-12-31T16:28:17.038202"
   },
   {
-    "ad": "Resmi Gazete (Bugun)",
-    "durum": "ok",
-    "kod": 200,
-    "sonTarama": "2026-12-31T16:18:52.575726"
-  },
-  {
-    "ad": "Resmi Gazete (Dun)",
-    "durum": "ok",
-    "kod": 200,
-    "sonTarama": "2026-12-31T16:18:54.309280"
-  },
-  {
-    "ad": "Jandarma Duyurular",
-    "durum": "ok",
-    "kod": 200,
-    "sonTarama": "2026-12-31T16:18:56.272531"
-  },
-  {
-    "ad": "MSB Personel Temin",
-    "durum": "ok",
-    "kod": 200,
-    "sonTarama": "2026-12-31T16:18:57.435547"
-  },
-  {
-    "ad": "Sahil Guvenlik",
-    "durum": "ok",
-    "kod": 200,
-    "sonTarama": "2026-12-31T16:18:58.840667"
+    "ad": "Kamu Ilanlari SBB",
+    "durum": "hata",
+    "kod": 403,
+    "sonTarama": "2026-12-31T16:28:18.878730"
   },
   {
     "ad": "ISKUR",
     "durum": "ok",
     "kod": 200,
-    "sonTarama": "2026-12-31T16:19:00.923386"
+    "sonTarama": "2026-12-31T16:28:21.016144"
+  },
+  {
+    "ad": "CSB Yerel Yonetimler",
+    "durum": "hata",
+    "kod": "HTTPSConnectionPool(host='yerelyonetimler.csb.gov.tr', port=443): Max retries exceeded with url: /duyurular (Caused by ConnectTimeoutError(<HTTPSConnection(host='yerelyonetimler.csb.gov.tr', port=443) at 0x7ff729d3f650>, 'Connection to yerelyonetimler.csb.gov.tr timed out. (connect timeout=12)'))",
+    "sonTarama": "2026-12-31T16:28:33.322650"
+  },
+  {
+    "ad": "Jandarma Duyurular",
+    "durum": "ok",
+    "kod": 200,
+    "sonTarama": "2026-12-31T16:28:34.748842"
+  },
+  {
+    "ad": "MSB Personel Temin",
+    "durum": "ok",
+    "kod": 200,
+    "sonTarama": "2026-12-31T16:28:35.760821"
+  },
+  {
+    "ad": "Sahil Guvenlik",
+    "durum": "ok",
+    "kod": 200,
+    "sonTarama": "2026-12-31T16:28:36.988160"
+  },
+  {
+    "ad": "Resmi Gazete (Bugun)",
+    "durum": "ok",
+    "kod": 200,
+    "sonTarama": "2026-12-31T16:28:46.482659"
+  },
+  {
+    "ad": "Resmi Gazete (Dun)",
+    "durum": "ok",
+    "kod": 200,
+    "sonTarama": "2026-12-31T16:29:27.152773"
+  },
+  {
+    "ad": "ilan.gov.tr",
+    "durum": "ok",
+    "kod": 200,
+    "sonTarama": "2026-12-31T16:29:28.210014"
+  },
+  {
+    "ad": "Kadro Atlasi",
+    "durum": "ok",
+    "kod": 200,
+    "sonTarama": "2026-12-31T16:29:29.599111"
   }
 ]
