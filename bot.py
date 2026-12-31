@@ -16,23 +16,28 @@ HEADERS = {
 def tr_lower(s):
     if not s:
         return ""
-    return (s.replace("İ", "i").replace("I", "i")
-             .replace("Ş", "s").replace("Ğ", "g")
-             .replace("Ü", "u").replace("Ö", "o").replace("Ç", "c")
-             .lower())
+    s = s.replace("İ", "i").replace("I", "i").replace("ı", "i")
+    s = s.replace("Ş", "s").replace("ş", "s").replace("Ğ", "g").replace("ğ", "g")
+    s = s.replace("Ü", "u").replace("ü", "u").replace("Ö", "o").replace("ö", "o")
+    s = s.replace("Ç", "c").replace("ç", "c")
+    return s.lower()
 
 def rg_url(offset=0):
     d = datetime.now() - timedelta(days=offset)
     return f"https://www.resmigazete.gov.tr/eskiler/{d.year}/{d.month}/{d.year}{d.month:02d}{d.day:02d}.htm"
 
 KAYNAKLAR = [
-    ("ilan.gov.tr", "https://www.ilan.gov.tr/ilan/kategori/2/resmi-ilanlar", "ilan.gov.tr"),
-    ("Resmi Gazete (Bugun)", rg_url(0), "resmigazete.gov.tr"),
-    ("Resmi Gazete (Dun)", rg_url(1), "resmigazete.gov.tr"),
+    ("Kariyer Kapisi (RSS)", "https://kariyerkapisi.gov.tr/rss", "kariyerkapisi.gov.tr"),
+    ("Kamu Ilanlari SBB", "https://kamuilan.sbb.gov.tr/", "kamuilan.sbb.gov.tr"),
+    ("ISKUR", "https://www.iskur.gov.tr/", "iskur.gov.tr"),
+    ("CSB Yerel Yonetimler", "https://yerelyonetimler.csb.gov.tr/duyurular", "yerelyonetimler.csb.gov.tr"),
     ("Jandarma Duyurular", "https://www.jandarma.gov.tr/duyurular", "jandarma.gov.tr"),
     ("MSB Personel Temin", "https://personeltemin.msb.gov.tr/", "msb.gov.tr"),
     ("Sahil Guvenlik", "https://www.sg.gov.tr/", "sg.gov.tr"),
-    ("ISKUR", "https://www.iskur.gov.tr/", "iskur.gov.tr"),
+    ("Resmi Gazete (Bugun)", rg_url(0), "resmigazete.gov.tr"),
+    ("Resmi Gazete (Dun)", rg_url(1), "resmigazete.gov.tr"),
+    ("ilan.gov.tr", "https://www.ilan.gov.tr/ilan/kategori/2/resmi-ilanlar", "ilan.gov.tr"),
+    ("Kadro Atlasi", "https://kadroatlasi.com.tr/ilan", "kadroatlasi.com.tr"),
 ]
 
 YASAKLI = [
@@ -45,25 +50,19 @@ YASAKLI = [
     "basvuru sureci", "gecici 20", "3713",
     "ihale", "ihalesi", "zeyilname", "sartname", "teklif", "dns", "guvenlik cozumu",
     "ozel istihdam burolari", "yonetmelik", "genelge", "kurul karari", "mevzuat",
-    # Genel kategori / portal sayfalari
     "kamu memur alim", "kurum disi kamu isci alim", "populer kurum disi"
 ]
 
 TAM_YASAKLI_BASLIKLAR = {
-    "personel temini",
-    "kamu memur alimi",
-    "kamu memur alimi ilanlari",
-    "is ilanlari",
-    "duyurular"
+    "personel temini", "kamu memur alimi", "kamu memur alimi ilanlari",
+    "is ilanlari", "duyurular", "ilanlar"
 }
 
 ALIM_KELIMELERI = [
-    "personel alim", "personel alimi", "personel alimi", "memur alim", "memur alimi",
-    "memur alimi", "sozlesmeli personel", "sozlesmeli er", "sozlesmeli subay",
-    "tekniker alim", "teknisyen alim", "muhendis alim", "isci alim", "isci alimi",
-    "isci alimi", "kadro", "kontenjan", "aciktan devlet memuru", "muvazzaf subay",
-    "uzman erbas", "uzman cavus", "pilot temini", "personel temin", "memur temin",
-    "basvuru kilavuzu"
+    "alim", "alimi", "temini", "personel", "memur", "subay", "astsubay",
+    "uzman erbas", "uzman cavus", "pilot", "tekniker", "teknisyen", "muhendis",
+    "sozlesmeli", "kadro", "kontenjan", "basvuru kilavuzu", "istihdam",
+    "devlet memuru", "aciktan", "kariyer"
 ]
 
 def yukle(dosya, varsayilan):
@@ -93,7 +92,7 @@ def resmi_linki_mi(link):
     l = tr_lower(link)
     if any(x in l for x in ["news.google", "gazete", "haber", "millet", "sozcu", "hurriyet", "mynet"]):
         return False
-    return (".gov.tr" in l) or (".edu.tr" in l) or ("kariyerkapisi" in l) or ("iskur" in l)
+    return (".gov.tr" in l) or (".edu.tr" in l) or ("kariyerkapisi" in l) or ("iskur" in l) or ("kadroatlasi" in l)
 
 def birim_bul(metin):
     m = tr_lower(metin)
@@ -122,6 +121,40 @@ def uygun_mu(baslik, link):
         return False
     return resmi_linki_mi(link)
 
+def rss_ilanlari_cek(ad, url, alan_adi):
+    ilanlar = []
+    try:
+        r = requests.get(url, headers=HEADERS, timeout=15)
+        if r.status_code != 200:
+            return [], r.status_code
+        soup = BeautifulSoup(r.content, "xml")
+        for item in soup.find_all("item")[:50]:
+            baslik = temiz_metin(item.title.get_text() if item.title else "")
+            href = item.link.get_text().strip() if item.link else ""
+            if not href:
+                continue
+            if not resmi_linki_mi(href):
+                continue
+            if not uygun_mu(baslik, href):
+                continue
+            ilan_id = hashlib.md5(href.encode("utf-8")).hexdigest()
+            ilanlar.append({
+                "id": ilan_id,
+                "baslik": baslik[:160],
+                "kurum": ad,
+                "birim": birim_bul(baslik + " " + ad),
+                "kaynak": alan_adi,
+                "link": href,
+                "basvuruUrl": href,
+                "pdfUrl": "",
+                "ozet": f"{ad} resmi duyurusu (RSS). Şartlar için bağlantıyı açın.",
+                "tarih": datetime.now().isoformat()
+            })
+        return ilanlar, 200
+    except Exception as e:
+        print(f"{ad} RSS hata: {e}")
+        return [], str(e)
+
 def html_ilanlari_cek(ad, url, alan_adi):
     ilanlar = []
     try:
@@ -129,9 +162,36 @@ def html_ilanlari_cek(ad, url, alan_adi):
         if r.status_code != 200:
             return [], r.status_code
         soup = BeautifulSoup(r.text, "html.parser")
+        adaylar = []
         for a in soup.find_all("a", href=True):
             baslik = temiz_metin(a.get_text(" "))
             href = urljoin(url, a["href"].strip())
+            adaylar.append((baslik, href))
+
+        if "resmigazete.gov.tr" in alan_adi:
+            altlar = []
+            for b, h in adaylar:
+                bl, hl = tr_lower(b), tr_lower(h)
+                if ("ilan" in bl or "ilan" in hl) and h not in altlar and (h.endswith(".htm") or h.endswith(".pdf")):
+                    if h != url:
+                        altlar.append(h)
+            for alt in altlar[:6]:
+                try:
+                    r2 = requests.get(alt, headers=HEADERS, timeout=12)
+                    if r2.status_code == 200:
+                        s2 = BeautifulSoup(r2.text, "html.parser")
+                        for a2 in s2.find_all("a", href=True):
+                            adaylar.append((temiz_metin(a2.get_text(" ")), urljoin(alt, a2["href"].strip())))
+                except Exception:
+                    pass
+
+        if "ilan.gov.tr" in alan_adi:
+            for m in re.finditer(r'https?://www\.ilan\.gov\.tr/ilan/[^\s"\'<>]+', r.text):
+                h = m.group(0)
+                slug = h.rstrip("/").split("/")[-1].replace("-", " ")
+                adaylar.append((slug[:120], h))
+
+        for baslik, href in adaylar:
             if len(baslik) < 12 or not resmi_linki_mi(href):
                 continue
             if not uygun_mu(baslik, href):
@@ -170,7 +230,11 @@ def main():
     yeni = 0
 
     for ad, url, alan_adi in KAYNAKLAR:
-        bulunan, kod = html_ilanlari_cek(ad, url, alan_adi)
+        if "rss" in ad.lower():
+            bulunan, kod = rss_ilanlari_cek(ad, url, alan_adi)
+        else:
+            bulunan, kod = html_ilanlari_cek(ad, url, alan_adi)
+
         durumlar.append({
             "ad": ad,
             "durum": "ok" if kod == 200 else "hata",
@@ -184,7 +248,7 @@ def main():
                 yeni += 1
 
     kaydet(GORULEN_DOSYA, list(gorulen))
-    kaydet(ILANLAR_DOSYA, ilanlar[:150])
+    kaydet(ILANLAR_DOSYA, ilanlar[:200])
     kaydet(DURUM_DOSYA, durumlar)
     print(f"Tarama bitti. Yeni ilan: {yeni}, Toplam: {len(ilanlar)}")
 
