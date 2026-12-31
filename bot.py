@@ -16,7 +16,10 @@ HEADERS = {
 def tr_lower(s):
     if not s:
         return ""
-    return s.replace("İ", "i").replace("I", "ı").lower()
+    return (s.replace("İ", "i").replace("I", "i")
+             .replace("Ş", "s").replace("Ğ", "g")
+             .replace("Ü", "u").replace("Ö", "o").replace("Ç", "c")
+             .lower())
 
 def rg_url(offset=0):
     d = datetime.now() - timedelta(days=offset)
@@ -33,23 +36,34 @@ KAYNAKLAR = [
 ]
 
 YASAKLI = [
-    "gazetesi", "gazete", "haber", "manşet", "son dakika", "burç", "hava durumu",
-    "maaş", "bordro", "ek gösterge", "emekli", "vergi", "zam", "indirim",
-    "sınav soruları", "soru kitapçığı", "cevap anahtarı", "sınav sonuçları",
-    "sonuçları", "sonuç belgesi", "formu", "toplu personel bildirim",
-    "atama listesi", "yerleştirme sonuçları", "silah ruhsat", "ruhsat",
-    "jasbis", "malul", "yaralanan", "terörle mücadele", "başvuru aşamaları",
-    "başvuru süreci", "geçici 20", "3713",
-    "ihale", "ihalesi", "zeyilname", "şartname", "teklif", "dns", "güvenlik çözümü",
-    "özel istihdam büroları", "yönetmelik", "genelge", "kurul kararı", "mevzuat"
+    "gazetesi", "gazete", "haber", "manset", "son dakika", "burc", "hava durumu",
+    "maas", "bordro", "ek gosterge", "emekli", "vergi", "zam", "indirim",
+    "sinav sorulari", "soru kitapcigi", "cevap anahtari", "sinav sonuclari",
+    "sonuclari", "sonuc belgesi", "formu", "toplu personel bildirim",
+    "atama listesi", "yerlestirme sonuclari", "silah ruhsat", "ruhsat",
+    "jasbis", "malul", "yaralanan", "terorle mucadele", "basvuru asamalari",
+    "basvuru sureci", "gecici 20", "3713",
+    "ihale", "ihalesi", "zeyilname", "sartname", "teklif", "dns", "guvenlik cozumu",
+    "ozel istihdam burolari", "yonetmelik", "genelge", "kurul karari", "mevzuat",
+    # Genel kategori / portal sayfalari
+    "kamu memur alim", "kurum disi kamu isci alim", "populer kurum disi"
 ]
 
+TAM_YASAKLI_BASLIKLAR = {
+    "personel temini",
+    "kamu memur alimi",
+    "kamu memur alimi ilanlari",
+    "is ilanlari",
+    "duyurular"
+}
+
 ALIM_KELIMELERI = [
-    "personel alım", "personel alimi", "personel alımı", "memur alım", "memur alimi",
-    "memur alımı", "sözleşmeli personel", "sözleşmeli er", "sözleşmeli subay",
-    "tekniker alım", "teknisyen alım", "mühendis alım", "işçi alım", "işçi alimi",
-    "işçi alımı", "kadro", "kontenjan", "açıktan devlet memuru", "muvazzaf subay",
-    "uzman erbaş", "uzman çavuş", "pilot temini", "personel temin", "memur temin"
+    "personel alim", "personel alimi", "personel alimi", "memur alim", "memur alimi",
+    "memur alimi", "sozlesmeli personel", "sozlesmeli er", "sozlesmeli subay",
+    "tekniker alim", "teknisyen alim", "muhendis alim", "isci alim", "isci alimi",
+    "isci alimi", "kadro", "kontenjan", "aciktan devlet memuru", "muvazzaf subay",
+    "uzman erbas", "uzman cavus", "pilot temini", "personel temin", "memur temin",
+    "basvuru kilavuzu"
 ]
 
 def yukle(dosya, varsayilan):
@@ -77,33 +91,34 @@ def resmi_linki_mi(link):
     if not link:
         return False
     l = tr_lower(link)
-    if any(x in l for x in ["news.google", "gazete", "haber", "millet", "sözcü", "hürriyet", "mynet"]):
+    if any(x in l for x in ["news.google", "gazete", "haber", "millet", "sozcu", "hurriyet", "mynet"]):
         return False
     return (".gov.tr" in l) or (".edu.tr" in l) or ("kariyerkapisi" in l) or ("iskur" in l)
 
 def birim_bul(metin):
     m = tr_lower(metin)
-    if "işkur" in m or "iskur" in m or "4/c" in m or "sürekli işçi" in m or "toplum yararına" in m:
+    if "iskur" in m or "4/c" in m or "surekli isci" in m or "toplum yararina" in m:
         return "İŞKUR / Kamu İşçi Alımları"
-    if "belediye" in m or "zabıta" in m or "itfaiye" in m or "yerel yönetim" in m:
+    if "belediye" in m or "zabita" in m or "itfaiye" in m or "yerel yonetim" in m:
         return "Belediyeler ve Yerel Yönetimler"
-    if "üniversite" in m or "rektörlük" in m or "akademik" in m:
+    if "universite" in m or "rektorluk" in m or "akademik" in m:
         return "Üniversiteler"
-    if ("msb" in m or "jandarma" in m or "sahil güvenlik" in m or "emniyet" in m
-        or "askeri" in m or "subay" in m or "astsubay" in m or "uzman erbaş" in m or "pilot" in m):
+    if ("msb" in m or "jandarma" in m or "sahil guvenlik" in m or "emniyet" in m
+        or "askeri" in m or "subay" in m or "astsubay" in m or "uzman erbas" in m or "pilot" in m):
         return "Askeri ve Güvenlik"
-    if "sağlık" in m or "hastane" in m or "hemşire" in m or "tabip" in m:
+    if "saglik" in m or "hastane" in m or "hemsire" in m or "tabip" in m:
         return "Sağlık Kuruluşları"
-    if "kit" in m or "tcdd" in m or "botaş" in m or "tubitak" in m or "eüaş" in m or "ttk" in m or "dhmı" in m:
+    if "kit" in m or "tcdd" in m or "botas" in m or "tubitak" in m or "euas" in m or "ttk" in m or "dhmi" in m:
         return "KİT ve Bağlı Ortaklıklar"
     return "Bakanlık ve Kamu Kurumları"
 
 def uygun_mu(baslik, link):
-    m = tr_lower(baslik)
-    if any(y in m for y in YASAKLI):
+    b = tr_lower(baslik)
+    if b in TAM_YASAKLI_BASLIKLAR:
         return False
-    # "alım" tek başına yeterli değil; personel/memur/temin gibi güçlü kalıplar aranır
-    if not any(k in m for k in ALIM_KELIMELERI):
+    if any(y in b for y in YASAKLI):
+        return False
+    if not any(k in b for k in ALIM_KELIMELERI):
         return False
     return resmi_linki_mi(link)
 
@@ -143,7 +158,6 @@ def main():
     mevcut = yukle(ILANLAR_DOSYA, [])
     gorulen = set(yukle(GORULEN_DOSYA, []))
     ilanlar = []
-    # Eski hatali kayitlari temizle ve birimlerini yeniden hesapla
     for i in mevcut:
         b = i.get("baslik", "")
         l = i.get("link", "")
