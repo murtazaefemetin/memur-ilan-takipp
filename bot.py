@@ -24,22 +24,24 @@ KAYNAKLAR = [
     ("Jandarma Duyurular", "https://www.jandarma.gov.tr/duyurular", "jandarma.gov.tr"),
     ("MSB Personel Temin", "https://personeltemin.msb.gov.tr/", "msb.gov.tr"),
     ("Sahil Guvenlik", "https://www.sg.gov.tr/", "sg.gov.tr"),
-    ("ISKUR Duyurular", "https://www.iskur.gov.tr/is-arayan/isarayan-duyurulari/", "iskur.gov.tr"),
-    ("Kamu Ilanlari SBB", "https://kamuilan.sbb.gov.tr/", "kamuilan.sbb.gov.tr"),
+    ("ISKUR Duyurular", "https://www.iskur.gov.tr/kurumsal/bilgilendirme/duyurular/", "iskur.gov.tr"),
 ]
 
 YASAKLI = [
     "gazetesi", "gazete", "haber", "manşet", "son dakika", "burç", "hava durumu",
     "maaş", "bordro", "ek gösterge", "emekli", "vergi", "zam", "indirim",
     "sınav soruları", "soru kitapçığı", "cevap anahtarı", "sonuçları", "formu",
-    "toplu personel bildirim", "atama listesi", "yerleştirme sonuçları"
+    "toplu personel bildirim", "atama listesi", "yerleştirme sonuçları",
+    "silah ruhsat", "ruhsat", "jasbis", "malul", "yaralanan", "terörle mücadele",
+    "başvuru aşamaları", "başvuru süreci", "süreci hakkında", "geçici 20", "3713"
 ]
 
-ILAN_KELIMELERI = [
-    "alım", "alimi", "alımı", "alacak", "alınacak", "alınacaktır", "personel",
-    "memur", "sözleşmeli", "tekniker", "teknisyen", "kadro", "kontenjan",
-    "başvuru", "ilan", "kamu", "bakanlığı", "belediye", "üniversite", "işkur",
-    "kpss", "atama", "yerleştirme", "mühendis", "işçi", "duyuru", "temini", "istihdam"
+# İlan sayılması için metinde geçmesi gereken güçlü kelimeler
+ALIM_KELIMELERI = [
+    "alım", "alimi", "alımı", "alacak", "alınacak", "alınacaktır",
+    "temini", "istihdam", "personel", "memur", "subay", "astsubay",
+    "uzman erbaş", "uzman çavuş", "pilot", "tekniker", "teknisyen",
+    "mühendis", "sözleşmeli", "kadro", "kontenjan"
 ]
 
 def yukle(dosya, varsayilan):
@@ -79,7 +81,7 @@ def birim_bul(metin):
         return "Belediyeler ve Yerel Yönetimler"
     if "üniversite" in m or "rektörlük" in m or "akademik" in m:
         return "Üniversiteler"
-    if "msb" in m or "jandarma" in m or "sahil güvenlik" in m or "emniyet" in m or "askeri" in m or "subay" in m or "astsubay" in m:
+    if "msb" in m or "jandarma" in m or "sahil güvenlik" in m or "emniyet" in m or "askeri" in m or "subay" in m or "astsubay" in m or "uzman erbaş" in m or "pilot" in m:
         return "Askeri ve Güvenlik"
     if "sağlık" in m or "hastane" in m or "hemşire" in m or "tabip" in m:
         return "Sağlık Kuruluşları"
@@ -91,10 +93,7 @@ def uygun_mu(baslik, link):
     m = (baslik or "").lower()
     if any(y in m for y in YASAKLI):
         return False
-    if not any(k in m for k in ILAN_KELIMELERI):
-        return False
-    eylem = any(e in m for e in ["alım", "alacak", "alınacak", "alınacaktır", "başvuru", "kontenjan", "kadro", "temini", "istihdam", "kılavuz"])
-    if not eylem:
+    if not any(k in m for k in ALIM_KELIMELERI):
         return False
     return resmi_linki_mi(link)
 
@@ -117,7 +116,7 @@ def html_ilanlari_cek(ad, url, alan_adi):
                 "id": ilan_id,
                 "baslik": baslik[:160],
                 "kurum": ad,
-                "birim": birim_bul(baslik),
+                "birim": birim_bul(baslik + " " + ad),
                 "kaynak": alan_adi,
                 "link": href,
                 "basvuruUrl": href,
@@ -131,39 +130,70 @@ def html_ilanlari_cek(ad, url, alan_adi):
         return [], str(e)
 
 def kariyer_kapisi_api_cek():
-    url = "https://api.kariyerkapisi.gov.tr/api/ilan/GetIseAlimPage"
+    endpoints = [
+        ("https://api.kariyerkapisi.gov.tr/api/ilan/GetIseAlimPage", "POST"),
+        ("https://api.kariyerkapisi.gov.tr/api/ilan/GetIseAlimList", "POST"),
+        ("https://api.kariyerkapisi.gov.tr/api/ilan/GetIlanList", "POST"),
+        ("https://api.kariyerkapisi.gov.tr/api/ilan/GetIseAlimPage", "GET"),
+    ]
+    payloadlar = [
+        {"pageNumber": 1, "pageSize": 100},
+        {"pageIndex": 1, "pageSize": 100},
+        {"PageNumber": 1, "PageSize": 100},
+        {"PageIndex": 1, "PageSize": 100},
+        {"draw": 1, "start": 0, "length": 100},
+        {"searchText": "", "page": 1, "pageSize": 100},
+        {}
+    ]
     api_headers = dict(HEADERS)
     api_headers.update({
         "Origin": "https://kariyerkapisi.cbiko.gov.tr",
         "Referer": "https://kariyerkapisi.cbiko.gov.tr/",
         "Content-Type": "application/json"
     })
-    payloadlar = [
-        {"pageIndex": 1, "pageSize": 50, "searchText": ""},
-        {"PageIndex": 1, "PageSize": 50},
-        {}
-    ]
-    for payload in payloadlar:
-        try:
-            r = requests.post(url, json=payload, headers=api_headers, timeout=15)
-            if r.status_code == 200:
-                veri = r.json()
+
+    son_detay = ""
+    for url, method in endpoints:
+        for payload in payloadlar:
+            try:
+                if method == "POST":
+                    r = requests.post(url, json=payload, headers=api_headers, timeout=15)
+                else:
+                    r = requests.get(url, headers=api_headers, timeout=15)
+                if r.status_code != 200:
+                    son_detay = f"{url} HTTP {r.status_code}"
+                    continue
+                try:
+                    veri = r.json()
+                except Exception:
+                    son_detay = f"{url} JSON degil: {r.text[:200]}"
+                    continue
+
                 kayitlar = []
                 def topla(obj):
                     if isinstance(obj, dict):
-                        if ("ilanId" in obj or "id" in obj) and ("ilanAdi" in obj or "baslik" in obj or "title" in obj):
-                            kayitlar.append(obj)
+                        keys = {str(k).lower() for k in obj.keys()}
+                        vals = " ".join(str(v).lower() for v in obj.values() if isinstance(v, (str, int)))
+                        if any(x in keys for x in ["ilanid", "ilanadi", "ilanbaslik", "baslik", "title", "kurumadi", "kurum", "pozisyon", "unvan"]):
+                            if any(t in vals for t in ["alım", "personel", "memur", "subay", "astsubay", "tekniker", "teknisyen", "mühendis", "sözleşmeli", "kadro", "temini", "ilan"]):
+                                kayitlar.append(obj)
                         for v in obj.values():
                             topla(v)
                     elif isinstance(obj, list):
                         for v in obj:
                             topla(v)
                 topla(veri)
+
+                if not kayitlar:
+                    son_detay = f"{url} 200 ama kayit yok. Ornek: {str(veri)[:200]}"
+                    continue
+
                 sonuc = []
-                for k in kayitlar[:60]:
-                    baslik = str(k.get("ilanAdi") or k.get("baslik") or k.get("title") or "").strip()
-                    kurum = str(k.get("kurumAdi") or k.get("kurum") or "Kariyer Kapısı").strip()
-                    ilan_id_raw = str(k.get("ilanId") or k.get("id") or baslik)
+                for k in kayitlar[:100]:
+                    kl = {str(kk).lower(): vv for kk, vv in k.items()}
+                    baslik = str(kl.get("ilanadi") or kl.get("ilanbaslik") or kl.get("baslik") or kl.get("title") or kl.get("unvan") or kl.get("pozisyon") or "").strip()
+                    kurum = str(kl.get("kurumadi") or kl.get("kurum") or kl.get("kurumunvan") or "Kariyer Kapısı").strip()
+                    ilan_id_raw = str(kl.get("ilanid") or kl.get("id") or baslik)
                     if not baslik:
                         continue
                     link = f"https://kariyerkapisi.cbiko.gov.tr/ilan/{ilan_id_raw}"
@@ -176,23 +206,35 @@ def kariyer_kapisi_api_cek():
                         "link": link,
                         "basvuruUrl": link,
                         "pdfUrl": "",
-                        "ozet": "Kariyer Kapısı resmi ilanı. Detay ve şartlar için bağlantıyı açın.",
+                        "ozet": f"Kariyer Kapısı resmi ilanı ({kurum}). Detay ve şartlar için bağlantıyı açın.",
                         "tarih": datetime.now().isoformat()
                     })
-                return sonuc, 200
-        except Exception:
-            continue
-    return [], 403
+                return sonuc, 200, "OK"
+            except Exception as e:
+                son_detay = str(e)
+                continue
+    return [], 403, son_detay[:300]
 
 def main():
     mevcut = yukle(ILANLAR_DOSYA, [])
     gorulen = set(yukle(GORULEN_DOSYA, []))
-    ilanlar = [i for i in mevcut if i.get("link") and i["id"] in gorulen]
+    ilanlar = []
+    for i in mevcut:
+        if i.get("link") and uygun_mu(i.get("baslik", ""), i.get("link", "")):
+            ilanlar.append(i)
+            gorulen.add(i["id"])
+
     durumlar = []
     yeni = 0
 
-    kk_ilanlar, kk_kod = kariyer_kapisi_api_cek()
-    durumlar.append({"ad": "Kariyer Kapisi API", "durum": "ok" if kk_kod == 200 else "hata", "kod": kk_kod, "sonTarama": datetime.now().isoformat()})
+    kk_ilanlar, kk_kod, kk_detay = kariyer_kapisi_api_cek()
+    durumlar.append({
+        "ad": "Kariyer Kapisi API",
+        "durum": "ok" if kk_kod == 200 else "hata",
+        "kod": kk_kod,
+        "detay": kk_detay,
+        "sonTarama": datetime.now().isoformat()
+    })
     for ilan in kk_ilanlar:
         if ilan["id"] not in gorulen:
             gorulen.add(ilan["id"])
