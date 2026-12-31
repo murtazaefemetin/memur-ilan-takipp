@@ -1,0 +1,29 @@
+name: Memur Ilan Tara
+
+on:
+  schedule:
+    - cron: "0 * * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  tara:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Bagimliliklari kur
+        run: pip install requests beautifulsoup4
+      - name: Taramayi calistir
+        run: python bot.py
+      - name: Degisiklikleri kaydet
+        run: |
+          git config user.name "github-actions"
+          git config user.email "actions@github.com"
+          git add gorulenler.json ilanlar.json durum.json || true
+          git commit -m "Otomatik ilan guncelleme" || true
+          git push || true
