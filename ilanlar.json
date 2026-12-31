@@ -1,101 +1,5 @@
 [
   {
-    "id": "1da435b8c5679bbb2c5877d184e984d6",
-    "baslik": "Özel İstihdam Büroları",
-    "kurum": "ISKUR",
-    "birim": "Bakanlık ve Kamu Kurumları",
-    "kaynak": "iskur.gov.tr",
-    "link": "https://www.iskur.gov.tr/ozel-istihdam-burolari/ozel-istihdam-burolari/",
-    "basvuruUrl": "https://www.iskur.gov.tr/ozel-istihdam-burolari/ozel-istihdam-burolari/",
-    "pdfUrl": "",
-    "ozet": "ISKUR resmi duyurusu. Şartlar ve belge için bağlantıyı açın.",
-    "tarih": "2026-12-31T16:04:10.444223"
-  },
-  {
-    "id": "64da1a95ace85d6d3bc58d6f6e2d8e8c",
-    "baslik": "14 Ağu Dns Güvenlik Çözümü Alımı İhalesi (Zeyilname No.1 Yayınlanmıştır.)",
-    "kurum": "ISKUR",
-    "birim": "Bakanlık ve Kamu Kurumları",
-    "kaynak": "iskur.gov.tr",
-    "link": "https://www.iskur.gov.tr/duyurular/dns-guvenlik-cozumu-alimi-ihalesi-zeyilname-no-1-yayinlanmistir-zeyilname-duyuru-eklerinde-yer-almaktadir/",
-    "basvuruUrl": "https://www.iskur.gov.tr/duyurular/dns-guvenlik-cozumu-alimi-ihalesi-zeyilname-no-1-yayinlanmistir-zeyilname-duyuru-eklerinde-yer-almaktadir/",
-    "pdfUrl": "",
-    "ozet": "ISKUR resmi duyurusu. Şartlar ve belge için bağlantıyı açın.",
-    "tarih": "2026-12-31T16:04:10.443456"
-  },
-  {
-    "id": "f51464f2ea27def7ae7b3a649068d817",
-    "baslik": "17 Ağu İhale Sonuç Bildirimi - (Sıem (Log Yönetimi) Çözümü Lisansı Alımı İhalesi)",
-    "kurum": "ISKUR",
-    "birim": "Bakanlık ve Kamu Kurumları",
-    "kaynak": "iskur.gov.tr",
-    "link": "https://www.iskur.gov.tr/duyurular/ihale-sonuc-bildirimi-siem-log-yonetimi-cozumu-lisansi-alimi-ihalesi/",
-    "basvuruUrl": "https://www.iskur.gov.tr/duyurular/ihale-sonuc-bildirimi-siem-log-yonetimi-cozumu-lisansi-alimi-ihalesi/",
-    "pdfUrl": "",
-    "ozet": "ISKUR resmi duyurusu. Şartlar ve belge için bağlantıyı açın.",
-    "tarih": "2026-12-31T16:04:10.443427"
-  },
-  {
-    "id": "8ac1c10bc01b4c0c42b23dbc1731a861",
-    "baslik": "26 Ağu Dns Güvenlik Çözümü Alımı Sonuç İlanı",
-    "kurum": "ISKUR",
-    "birim": "Bakanlık ve Kamu Kurumları",
-    "kaynak": "iskur.gov.tr",
-    "link": "https://www.iskur.gov.tr/duyurular/dns-guvenlik-cozumu-alimi-sonuc-ilani/",
-    "basvuruUrl": "https://www.iskur.gov.tr/duyurular/dns-guvenlik-cozumu-alimi-sonuc-ilani/",
-    "pdfUrl": "",
-    "ozet": "ISKUR resmi duyurusu. Şartlar ve belge için bağlantıyı açın.",
-    "tarih": "2026-12-31T16:04:10.443398"
-  },
-  {
-    "id": "6da985739fb83914d0a0442c9f7b03ff",
-    "baslik": "18 Eki Türkiye İş Kurumu Genel Müdürlüğü Sözleşmeli Bilişim Personeli Alımı İlanı",
-    "kurum": "ISKUR",
-    "birim": "Bakanlık ve Kamu Kurumları",
-    "kaynak": "iskur.gov.tr",
-    "link": "https://www.iskur.gov.tr/duyurular/turkiye-is-kurumu-genel-mudurlugu-sozlesmeli-bilisim-personeli-alimi-ilani-1/",
-    "basvuruUrl": "https://www.iskur.gov.tr/duyurular/turkiye-is-kurumu-genel-mudurlugu-sozlesmeli-bilisim-personeli-alimi-ilani-1/",
-    "pdfUrl": "",
-    "ozet": "ISKUR resmi duyurusu. Şartlar ve belge için bağlantıyı açın.",
-    "tarih": "2026-12-31T16:04:10.443350"
-  },
-  {
-    "id": "39978ff93896c6bc3c08e339af7190d5",
-    "baslik": "21 Kas Sözleşmeli Bilişim Personeli Sözlü/Uygulamalı Sınava Girmeye Hak Kazananlar Hakkında Duyuru",
-    "kurum": "ISKUR",
-    "birim": "Bakanlık ve Kamu Kurumları",
-    "kaynak": "iskur.gov.tr",
-    "link": "https://www.iskur.gov.tr/duyurular/sozlesmeli-bilisim-personeli-sozlu-uygulamali-sinava-girmeye-hak-kazananlar-hakkinda-duyuru-1/",
-    "basvuruUrl": "https://www.iskur.gov.tr/duyurular/sozlesmeli-bilisim-personeli-sozlu-uygulamali-sinava-girmeye-hak-kazananlar-hakkinda-duyuru-1/",
-    "pdfUrl": "",
-    "ozet": "ISKUR resmi duyurusu. Şartlar ve belge için bağlantıyı açın.",
-    "tarih": "2026-12-31T16:04:10.443298"
-  },
-  {
-    "id": "e8961e5ac1e3d14e4636a71c7025c706",
-    "baslik": "27 Kas Sözleşmeli Bilişim Personeli Sözlü/Uygulamalı Sınava Girmeye Hak Kazananlar Hakkında Duyuru",
-    "kurum": "ISKUR",
-    "birim": "Bakanlık ve Kamu Kurumları",
-    "kaynak": "iskur.gov.tr",
-    "link": "https://www.iskur.gov.tr/duyurular/sozlesmeli-bilisim-personeli-sozlu-uygulamali-sinava-girmeye-hak-kazananlar-hakkinda-duyuru-3/",
-    "basvuruUrl": "https://www.iskur.gov.tr/duyurular/sozlesmeli-bilisim-personeli-sozlu-uygulamali-sinava-girmeye-hak-kazananlar-hakkinda-duyuru-3/",
-    "pdfUrl": "",
-    "ozet": "ISKUR resmi duyurusu. Şartlar ve belge için bağlantıyı açın.",
-    "tarih": "2026-12-31T16:04:10.443271"
-  },
-  {
-    "id": "88ba2a780ab2c012826818922afb32d9",
-    "baslik": "Meslekleri Tanıyalım",
-    "kurum": "ISKUR",
-    "birim": "Bakanlık ve Kamu Kurumları",
-    "kaynak": "iskur.gov.tr",
-    "link": "https://esube.iskur.gov.tr/Meslek/MeslekleriTaniyalim.aspx",
-    "basvuruUrl": "https://esube.iskur.gov.tr/Meslek/MeslekleriTaniyalim.aspx",
-    "pdfUrl": "",
-    "ozet": "ISKUR resmi duyurusu. Şartlar ve belge için bağlantıyı açın.",
-    "tarih": "2026-12-31T16:04:10.442375"
-  },
-  {
     "id": "e6202a3f84b8eeb0e501bfbe61d29a81",
     "baslik": "Kamu Memur Alımı",
     "kurum": "ISKUR",
@@ -120,66 +24,6 @@
     "tarih": "2026-12-31T16:04:10.442029"
   },
   {
-    "id": "42b0d8cd5b328232222d2bf1151cbd0a",
-    "baslik": "İstihdam Bürosu Listesi",
-    "kurum": "ISKUR",
-    "birim": "Bakanlık ve Kamu Kurumları",
-    "kaynak": "iskur.gov.tr",
-    "link": "https://esube.iskur.gov.tr/Istihdam/Reports/OzelIstihdamBurolari/RaporIstOibBuroPublic.aspx",
-    "basvuruUrl": "https://esube.iskur.gov.tr/Istihdam/Reports/OzelIstihdamBurolari/RaporIstOibBuroPublic.aspx",
-    "pdfUrl": "",
-    "ozet": "ISKUR resmi duyurusu. Şartlar ve belge için bağlantıyı açın.",
-    "tarih": "2026-12-31T16:04:10.440050"
-  },
-  {
-    "id": "ed23af3aaa9050e38d9968bb728479d1",
-    "baslik": "ÖZEL İSTİHDAM BÜROLARI",
-    "kurum": "ISKUR",
-    "birim": "Bakanlık ve Kamu Kurumları",
-    "kaynak": "iskur.gov.tr",
-    "link": "https://www.iskur.gov.tr/",
-    "basvuruUrl": "https://www.iskur.gov.tr/",
-    "pdfUrl": "",
-    "ozet": "ISKUR resmi duyurusu. Şartlar ve belge için bağlantıyı açın.",
-    "tarih": "2026-12-31T16:04:10.440004"
-  },
-  {
-    "id": "bdfb6b17528846207d401368d8072a6f",
-    "baslik": "Engelli İstihdamı",
-    "kurum": "ISKUR",
-    "birim": "Bakanlık ve Kamu Kurumları",
-    "kaynak": "iskur.gov.tr",
-    "link": "https://www.iskur.gov.tr/isveren/engelli-istihdami/",
-    "basvuruUrl": "https://www.iskur.gov.tr/isveren/engelli-istihdami/",
-    "pdfUrl": "",
-    "ozet": "ISKUR resmi duyurusu. Şartlar ve belge için bağlantıyı açın.",
-    "tarih": "2026-12-31T16:04:10.439984"
-  },
-  {
-    "id": "5e1e338f426177a09569e34d22ff2b61",
-    "baslik": "Kadın İstihdamı İçin Pozitif Ayrımcılık Projesi",
-    "kurum": "ISKUR",
-    "birim": "Bakanlık ve Kamu Kurumları",
-    "kaynak": "iskur.gov.tr",
-    "link": "https://www.iskur.gov.tr/isveren/kadin-istihdami-icin-pozitif-ayrimcilik-projesi/",
-    "basvuruUrl": "https://www.iskur.gov.tr/isveren/kadin-istihdami-icin-pozitif-ayrimcilik-projesi/",
-    "pdfUrl": "",
-    "ozet": "ISKUR resmi duyurusu. Şartlar ve belge için bağlantıyı açın.",
-    "tarih": "2026-12-31T16:04:10.439888"
-  },
-  {
-    "id": "cc91eb22279be844d540ade9c5c1eb0a",
-    "baslik": "Yurtdışı İstihdam",
-    "kurum": "ISKUR",
-    "birim": "Bakanlık ve Kamu Kurumları",
-    "kaynak": "iskur.gov.tr",
-    "link": "https://www.iskur.gov.tr/isveren/yurtdisi-istihdam/",
-    "basvuruUrl": "https://www.iskur.gov.tr/isveren/yurtdisi-istihdam/",
-    "pdfUrl": "",
-    "ozet": "ISKUR resmi duyurusu. Şartlar ve belge için bağlantıyı açın.",
-    "tarih": "2026-12-31T16:04:10.439782"
-  },
-  {
     "id": "1733449677131c5e174759a5cbfdd15d",
     "baslik": "Personel Temini",
     "kurum": "Sahil Guvenlik",
@@ -202,18 +46,6 @@
     "pdfUrl": "",
     "ozet": "Sahil Guvenlik resmi duyurusu. Şartlar ve belge için bağlantıyı açın.",
     "tarih": "2026-12-31T15:49:13.008763"
-  },
-  {
-    "id": "13b7a926bb9e10a87e3cfd67f4b7067c",
-    "baslik": "2026 Yılı Sözleşmeli Pilot (Uçak) Temini",
-    "kurum": "Jandarma Duyurular",
-    "birim": "Askeri ve Güvenlik",
-    "kaynak": "jandarma.gov.tr",
-    "link": "https://www.jandarma.gov.tr/2026-yili-sozlesmeli-pilot-ucak-temini",
-    "basvuruUrl": "https://www.jandarma.gov.tr/2026-yili-sozlesmeli-pilot-ucak-temini",
-    "pdfUrl": "",
-    "ozet": "Jandarma Duyurular resmi duyurusu. Şartlar ve belge için bağlantıyı açın.",
-    "tarih": "2026-12-31T15:49:10.932517"
   },
   {
     "id": "853a12f4390bc84c8cb7d946246b0751",

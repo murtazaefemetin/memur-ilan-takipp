@@ -1,51 +1,44 @@
 [
   {
-    "ad": "Kariyer Kapisi API",
-    "durum": "hata",
-    "kod": 403,
-    "detay": "Zaman aşımı (yurt dışı IP engeli)",
-    "sonTarama": "2026-12-31T16:04:01.468487"
-  },
-  {
     "ad": "ilan.gov.tr",
     "durum": "ok",
     "kod": 200,
-    "sonTarama": "2026-12-31T16:04:02.625490"
+    "sonTarama": "2026-12-31T16:16:17.692067"
   },
   {
     "ad": "Resmi Gazete (Bugun)",
     "durum": "ok",
     "kod": 200,
-    "sonTarama": "2026-12-31T16:04:03.578961"
+    "sonTarama": "2026-12-31T16:16:19.460046"
   },
   {
     "ad": "Resmi Gazete (Dun)",
     "durum": "ok",
     "kod": 200,
-    "sonTarama": "2026-12-31T16:04:04.882085"
+    "sonTarama": "2026-12-31T16:16:20.807366"
   },
   {
     "ad": "Jandarma Duyurular",
     "durum": "ok",
     "kod": 200,
-    "sonTarama": "2026-12-31T16:04:06.352490"
+    "sonTarama": "2026-12-31T16:16:22.859265"
   },
   {
     "ad": "MSB Personel Temin",
     "durum": "ok",
     "kod": 200,
-    "sonTarama": "2026-12-31T16:04:07.268758"
+    "sonTarama": "2026-12-31T16:16:25.044561"
   },
   {
     "ad": "Sahil Guvenlik",
     "durum": "ok",
     "kod": 200,
-    "sonTarama": "2026-12-31T16:04:08.249658"
+    "sonTarama": "2026-12-31T16:16:26.467719"
   },
   {
     "ad": "ISKUR",
     "durum": "ok",
     "kod": 200,
-    "sonTarama": "2026-12-31T16:04:10.445247"
+    "sonTarama": "2026-12-31T16:16:29.191866"
   }
 ]
