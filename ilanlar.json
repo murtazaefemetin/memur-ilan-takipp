@@ -1,5 +1,17 @@
 [
   {
+    "id": "daf800fc1c254e22025bcbad4730a87a",
+    "baslik": "SAHİL GÜVENLİK KOMUTANLIĞI 2026 YILI AÇIKTAN DEVLET MEMURU TEMİNİ SINAV SONUÇLARI",
+    "kurum": "Sahil Guvenlik",
+    "birim": "Bakanlık ve Kamu Kurumları",
+    "kaynak": "sg.gov.tr",
+    "link": "https://www.sg.gov.tr/sahil-guvenlik-komutanligi-2026-yili-aciktan-devlet-memuru-temini-sinav-sonuclari",
+    "basvuruUrl": "https://www.sg.gov.tr/sahil-guvenlik-komutanligi-2026-yili-aciktan-devlet-memuru-temini-sinav-sonuclari",
+    "pdfUrl": "",
+    "ozet": "Sahil Guvenlik resmi duyurusu. Şartlar ve belge için bağlantıyı açın.",
+    "tarih": "2026-12-31T16:00:06.619748"
+  },
+  {
     "id": "d7b930a845f25e73c0c0793040b0b78e",
     "baslik": "SAHİL GÜVENLİK KOMUTANLIĞI 2026 YILI AÇIKTAN DEVLET MEMURU TEMİNİ BAŞVURU KILAVUZU",
     "kurum": "Sahil Guvenlik",
@@ -12,18 +24,6 @@
     "tarih": "2026-12-31T15:49:13.008763"
   },
   {
-    "id": "5f80962497c1bf803e5d82e197ed497f",
-    "baslik": "Terörle Mücadelede Yaralanıp Malul Sayılmayanlara Yönelik Başvuru Süreci Hakkında Duyuru",
-    "kurum": "Jandarma Duyurular",
-    "birim": "Bakanlık ve Kamu Kurumları",
-    "kaynak": "jandarma.gov.tr",
-    "link": "https://www.jandarma.gov.tr/terorle-mucadelede-yaralanip-malul-sayilmayanlara-yonelik-basvuru-sureci-hakkinda-duyuru25-merkezicerik",
-    "basvuruUrl": "https://www.jandarma.gov.tr/terorle-mucadelede-yaralanip-malul-sayilmayanlara-yonelik-basvuru-sureci-hakkinda-duyuru25-merkezicerik",
-    "pdfUrl": "",
-    "ozet": "Jandarma Duyurular resmi duyurusu. Şartlar ve belge için bağlantıyı açın.",
-    "tarih": "2026-12-31T15:49:10.932578"
-  },
-  {
     "id": "13b7a926bb9e10a87e3cfd67f4b7067c",
     "baslik": "2026 Yılı Sözleşmeli Pilot (Uçak) Temini",
     "kurum": "Jandarma Duyurular",
@@ -34,18 +34,6 @@
     "pdfUrl": "",
     "ozet": "Jandarma Duyurular resmi duyurusu. Şartlar ve belge için bağlantıyı açın.",
     "tarih": "2026-12-31T15:49:10.932517"
-  },
-  {
-    "id": "6c986ef4897d68ae814376237fdce29a",
-    "baslik": "3713 sayılı Kanunun Geçici 20’nci Maddesi Kapsamında Terörle Mücadelede Malul Kalmayacak Şekilde Yaralananlara İlişkin Başvuru Aşamaları",
-    "kurum": "Jandarma Duyurular",
-    "birim": "Bakanlık ve Kamu Kurumları",
-    "kaynak": "jandarma.gov.tr",
-    "link": "https://www.jandarma.gov.tr/3713-sayili-kanunun-gecici-20nci-maddesi-kapsaminda-terorle-mucadelede-malul-kalmayacak-sekilde-yaralananlara-iliskin-basvuru-asamalari",
-    "basvuruUrl": "https://www.jandarma.gov.tr/3713-sayili-kanunun-gecici-20nci-maddesi-kapsaminda-terorle-mucadelede-malul-kalmayacak-sekilde-yaralananlara-iliskin-basvuru-asamalari",
-    "pdfUrl": "",
-    "ozet": "Jandarma Duyurular resmi duyurusu. Şartlar ve belge için bağlantıyı açın.",
-    "tarih": "2026-12-31T15:49:10.932489"
   },
   {
     "id": "853a12f4390bc84c8cb7d946246b0751",
@@ -82,17 +70,5 @@
     "pdfUrl": "",
     "ozet": "Jandarma Duyurular resmi duyurusu. Şartlar ve belge için bağlantıyı açın.",
     "tarih": "2026-12-31T15:49:10.932355"
-  },
-  {
-    "id": "6db4a8f9aa90e6d7ed4b18483788c6dc",
-    "baslik": "JASBİS-Silah Ruhsat Başvuru İşlemleri",
-    "kurum": "Jandarma Duyurular",
-    "birim": "Bakanlık ve Kamu Kurumları",
-    "kaynak": "jandarma.gov.tr",
-    "link": "https://www.jandarma.gov.tr/jasbis-jandarma-silah-bilgi-sistemi",
-    "basvuruUrl": "https://www.jandarma.gov.tr/jasbis-jandarma-silah-bilgi-sistemi",
-    "pdfUrl": "",
-    "ozet": "Jandarma Duyurular resmi duyurusu. Şartlar ve belge için bağlantıyı açın.",
-    "tarih": "2026-12-31T15:49:10.929876"
   }
 ]

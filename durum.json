@@ -3,54 +3,49 @@
     "ad": "Kariyer Kapisi API",
     "durum": "hata",
     "kod": 403,
-    "sonTarama": "2026-12-31T15:49:06.075052"
+    "detay": "HTTPSConnectionPool(host='api.kariyerkapisi.gov.tr', port=443): Max retries exceeded with url: /api/ilan/GetIseAlimPage (Caused by ConnectTimeoutError(<HTTPSConnection(host='api.kariyerkapisi.gov.tr', port=443) at 0x7f7be79cb850>, 'Connection to api.kariyerkapisi.gov.tr timed out. (connect timeout=1",
+    "sonTarama": "2026-12-31T15:59:59.629995"
   },
   {
     "ad": "ilan.gov.tr",
     "durum": "ok",
     "kod": 200,
-    "sonTarama": "2026-12-31T15:49:06.989998"
+    "sonTarama": "2026-12-31T16:00:00.555556"
   },
   {
     "ad": "Resmi Gazete (Bugun)",
     "durum": "ok",
     "kod": 200,
-    "sonTarama": "2026-12-31T15:49:08.395499"
+    "sonTarama": "2026-12-31T16:00:01.814360"
   },
   {
     "ad": "Resmi Gazete (Dun)",
     "durum": "ok",
     "kod": 200,
-    "sonTarama": "2026-12-31T15:49:09.630594"
+    "sonTarama": "2026-12-31T16:00:03.087499"
   },
   {
     "ad": "Jandarma Duyurular",
     "durum": "ok",
     "kod": 200,
-    "sonTarama": "2026-12-31T15:49:10.936023"
+    "sonTarama": "2026-12-31T16:00:04.297046"
   },
   {
     "ad": "MSB Personel Temin",
     "durum": "ok",
     "kod": 200,
-    "sonTarama": "2026-12-31T15:49:11.957520"
+    "sonTarama": "2026-12-31T16:00:05.534522"
   },
   {
     "ad": "Sahil Guvenlik",
     "durum": "ok",
     "kod": 200,
-    "sonTarama": "2026-12-31T15:49:13.011896"
+    "sonTarama": "2026-12-31T16:00:06.623512"
   },
   {
     "ad": "ISKUR Duyurular",
     "durum": "hata",
     "kod": 404,
-    "sonTarama": "2026-12-31T15:49:13.848555"
-  },
-  {
-    "ad": "Kamu Ilanlari SBB",
-    "durum": "hata",
-    "kod": 403,
-    "sonTarama": "2026-12-31T15:49:14.841523"
+    "sonTarama": "2026-12-31T16:00:07.787700"
   }
 ]
