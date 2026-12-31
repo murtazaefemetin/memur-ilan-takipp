@@ -39,14 +39,17 @@ YASAKLI = [
     "sonuçları", "sonuç belgesi", "formu", "toplu personel bildirim",
     "atama listesi", "yerleştirme sonuçları", "silah ruhsat", "ruhsat",
     "jasbis", "malul", "yaralanan", "terörle mücadele", "başvuru aşamaları",
-    "başvuru süreci", "geçici 20", "3713"
+    "başvuru süreci", "geçici 20", "3713",
+    "ihale", "ihalesi", "zeyilname", "şartname", "teklif", "dns", "güvenlik çözümü",
+    "özel istihdam büroları", "yönetmelik", "genelge", "kurul kararı", "mevzuat"
 ]
 
 ALIM_KELIMELERI = [
-    "alım", "alimi", "alımı", "alacak", "alınacak", "alınacaktır",
-    "temini", "istihdam", "personel", "memur", "subay", "astsubay",
-    "uzman erbaş", "uzman çavuş", "pilot", "tekniker", "teknisyen",
-    "mühendis", "sözleşmeli", "kadro", "kontenjan", "kılavuzu"
+    "personel alım", "personel alimi", "personel alımı", "memur alım", "memur alimi",
+    "memur alımı", "sözleşmeli personel", "sözleşmeli er", "sözleşmeli subay",
+    "tekniker alım", "teknisyen alım", "mühendis alım", "işçi alım", "işçi alimi",
+    "işçi alımı", "kadro", "kontenjan", "açıktan devlet memuru", "muvazzaf subay",
+    "uzman erbaş", "uzman çavuş", "pilot temini", "personel temin", "memur temin"
 ]
 
 def yukle(dosya, varsayilan):
@@ -80,7 +83,7 @@ def resmi_linki_mi(link):
 
 def birim_bul(metin):
     m = tr_lower(metin)
-    if "işkur" in m or "iskur" in m or "4/c" in m or "sürekli işçi" in m:
+    if "işkur" in m or "iskur" in m or "4/c" in m or "sürekli işçi" in m or "toplum yararına" in m:
         return "İŞKUR / Kamu İşçi Alımları"
     if "belediye" in m or "zabıta" in m or "itfaiye" in m or "yerel yönetim" in m:
         return "Belediyeler ve Yerel Yönetimler"
@@ -99,6 +102,7 @@ def uygun_mu(baslik, link):
     m = tr_lower(baslik)
     if any(y in m for y in YASAKLI):
         return False
+    # "alım" tek başına yeterli değil; personel/memur/temin gibi güçlü kalıplar aranır
     if not any(k in m for k in ALIM_KELIMELERI):
         return False
     return resmi_linki_mi(link)
@@ -135,90 +139,30 @@ def html_ilanlari_cek(ad, url, alan_adi):
         print(f"{ad} hata: {e}")
         return [], str(e)
 
-def kariyer_kapisi_api_cek():
-    # Yurt disi IP zaman asimi vermemesi icin kisa timeout ile tek deneme
-    url = "https://api.kariyerkapisi.gov.tr/api/ilan/GetIseAlimPage"
-    api_headers = dict(HEADERS)
-    api_headers.update({
-        "Origin": "https://kariyerkapisi.cbiko.gov.tr",
-        "Referer": "https://kariyerkapisi.cbiko.gov.tr/",
-        "Content-Type": "application/json"
-    })
-    try:
-        r = requests.post(url, json={"pageIndex": 1, "pageSize": 50}, headers=api_headers, timeout=(3, 6))
-        if r.status_code != 200:
-            return [], r.status_code, f"HTTP {r.status_code}"
-        veri = r.json()
-        kayitlar = []
-        def topla(obj):
-            if isinstance(obj, dict):
-                kl = {str(k).lower(): v for k, v in obj.items()}
-                if ("ilanid" in kl or "id" in kl) and ("ilanadi" in kl or "baslik" in kl or "title" in kl):
-                    kayitlar.append(kl)
-                for v in obj.values():
-                    topla(v)
-            elif isinstance(obj, list):
-                for v in obj:
-                    topla(v)
-        topla(veri)
-        sonuc = []
-        for k in kayitlar[:60]:
-            baslik = str(k.get("ilanadi") or k.get("baslik") or k.get("title") or "").strip()
-            kurum = str(k.get("kurumadi") or k.get("kurum") or "Kariyer Kapısı").strip()
-            ilan_id_raw = str(k.get("ilanid") or k.get("id") or baslik)
-            if not baslik:
-                continue
-            link = f"https://kariyerkapisi.cbiko.gov.tr/ilan/{ilan_id_raw}"
-            sonuc.append({
-                "id": hashlib.md5(link.encode("utf-8")).hexdigest(),
-                "baslik": baslik[:160],
-                "kurum": kurum,
-                "birim": birim_bul(kurum + " " + baslik),
-                "kaynak": "kariyerkapisi.cbiko.gov.tr",
-                "link": link,
-                "basvuruUrl": link,
-                "pdfUrl": "",
-                "ozet": f"Kariyer Kapısı resmi ilanı ({kurum}). Detay ve şartlar için bağlantıyı açın.",
-                "tarih": datetime.now().isoformat()
-            })
-        return sonuc, 200, "OK"
-    except requests.exceptions.Timeout:
-        return [], 403, "Zaman aşımı (yurt dışı IP engeli)"
-    except Exception as e:
-        return [], 403, str(e)[:200]
-
 def main():
     mevcut = yukle(ILANLAR_DOSYA, [])
     gorulen = set(yukle(GORULEN_DOSYA, []))
     ilanlar = []
+    # Eski hatali kayitlari temizle ve birimlerini yeniden hesapla
     for i in mevcut:
         b = i.get("baslik", "")
         l = i.get("link", "")
         if uygun_mu(b, l):
-            i["birim"] = birim_bul(b + " " + i.get("kurum", ""))  # Eski kayitlarin birimini duzelt
+            i["birim"] = birim_bul(b + " " + i.get("kurum", ""))
             ilanlar.append(i)
             gorulen.add(i["id"])
 
     durumlar = []
     yeni = 0
 
-    kk_ilanlar, kk_kod, kk_detay = kariyer_kapisi_api_cek()
-    durumlar.append({
-        "ad": "Kariyer Kapisi API",
-        "durum": "ok" if kk_kod == 200 else "hata",
-        "kod": kk_kod,
-        "detay": kk_detay,
-        "sonTarama": datetime.now().isoformat()
-    })
-    for ilan in kk_ilanlar:
-        if ilan["id"] not in gorulen:
-            gorulen.add(ilan["id"])
-            ilanlar.insert(0, ilan)
-            yeni += 1
-
     for ad, url, alan_adi in KAYNAKLAR:
         bulunan, kod = html_ilanlari_cek(ad, url, alan_adi)
-        durumlar.append({"ad": ad, "durum": "ok" if kod == 200 else "hata", "kod": kod, "sonTarama": datetime.now().isoformat()})
+        durumlar.append({
+            "ad": ad,
+            "durum": "ok" if kod == 200 else "hata",
+            "kod": kod,
+            "sonTarama": datetime.now().isoformat()
+        })
         for ilan in bulunan:
             if ilan["id"] not in gorulen:
                 gorulen.add(ilan["id"])
